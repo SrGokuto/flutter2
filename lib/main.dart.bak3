@@ -1,0 +1,357 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(debugShowCheckedModeBanner: true, home: Nombre());
+  }
+}
+
+class Contador extends StatefulWidget {
+  const Contador({super.key});
+
+  @override
+  State<Contador> createState() => _ContadorState();
+}
+
+class _ContadorState extends State<Contador> {
+  double contador = 0;
+
+  void aumentar() {
+    setState(() {
+      contador++;
+    });
+  }
+
+  void decrementar() {
+    setState(() {
+      contador--;
+    });
+  }
+
+  void multiplicar() {
+    setState(() {
+      contador = contador * 2;
+    });
+  }
+
+  void dividir() {
+    setState(() {
+      contador = contador / 2;
+    });
+  }
+
+  void reiniciar() {
+    setState(() {
+      contador = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Contador básico')),
+      body: Center(
+        child: Column(
+          children: [
+            Text(
+              '$contador',
+              style: TextStyle(
+                color: Colors.blue,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(onPressed: aumentar, child: Text('Aumentar')),
+                SizedBox(width: 10),
+                ElevatedButton(
+                  onPressed: decrementar,
+                  child: Text('Decrementar'),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: multiplicar,
+                  child: Text('Multiplicar'),
+                ),
+                SizedBox(width: 10),
+                ElevatedButton(onPressed: dividir, child: Text('Dividir')),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(onPressed: reiniciar, child: Text('Reiniciar')),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class Mensaje extends StatefulWidget {
+  const Mensaje({super.key});
+
+  @override
+  State<Mensaje> createState() => _MensajeState();
+}
+
+class _MensajeState extends State<Mensaje> {
+  var mensajes = [
+    'Hola, este es un mensaje',
+    'FAHHHHH',
+    "¡El mensaje ha cambiado!",
+    "Solo Linux en esta máquina",
+    "Flutter es genial",
+    "BOOOH!",
+  ];
+  var mensaje = '';
+  void cambiarMensaje() {
+    setState(() {
+      mensaje = mensajes[Random().nextInt(mensajes.length)];
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Cambio de mensaje')),
+      body: Center(
+        child: Column(
+          children: [
+            Text(
+              mensaje,
+              style: TextStyle(
+                color: Colors.blue,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: cambiarMensaje,
+              child: Text('Cambiar Mensaje'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class Caja extends StatefulWidget {
+  const Caja({super.key});
+
+  @override
+  State<Caja> createState() => _CajaState();
+}
+
+class _CajaState extends State<Caja> {
+  Color colorCaja = Colors.blue;
+  String nombreColor = 'Azul';
+  void cambiarColor() {
+    setState(() {
+      colorCaja = Color(
+        (Random().nextDouble() * 0xFFFFFF).toInt(),
+      ).withAlpha(255);
+      nombreColor = 'Color: ${colorCaja.toString()}';
+    });
+  }
+
+  void cambiarRojo() {
+    setState(() {
+      colorCaja = Colors.red;
+      nombreColor = 'Rojo';
+    });
+  }
+
+  void cambiarVerde() {
+    setState(() {
+      colorCaja = Colors.green;
+      nombreColor = 'Verde';
+    });
+  }
+
+  void cambiarAmarillo() {
+    setState(() {
+      colorCaja = Colors.yellow;
+      nombreColor = 'Amarillo';
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Cambio de color'),
+        backgroundColor: Colors.blue,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 200,
+              height: 200,
+              decoration: BoxDecoration(
+                color: colorCaja,
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            SizedBox(height: 20),
+            Text(
+              nombreColor,
+              style: TextStyle(
+                color: Colors.blue,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            ElevatedButton(
+              onPressed: cambiarColor,
+              child: Text('Cambiar Color de forma aleatoria'),
+            ),
+            Row(
+              children: [
+                ElevatedButton(
+                  onPressed: cambiarRojo,
+                  child: Text('Cambiar a Rojo'),
+                ),
+                ElevatedButton(
+                  onPressed: cambiarVerde,
+                  child: Text('Cambiar a Verde'),
+                ),
+                ElevatedButton(
+                  onPressed: cambiarAmarillo,
+                  child: Text('Cambiar a Amarillo'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MostrarOcultar extends StatefulWidget {
+  const MostrarOcultar({super.key});
+
+  @override
+  State<MostrarOcultar> createState() => _MostrarOcultarState();
+}
+
+class _MostrarOcultarState extends State<MostrarOcultar> {
+  bool mostrarTexto = false;
+
+  void cambiarVisibilidad() {
+    setState(() {
+      mostrarTexto = !mostrarTexto;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Mostrar/Ocultar Texto'), backgroundColor: Colors.blue,),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (mostrarTexto)
+              Text(
+                '¡Hola! Este es un texto que se puede mostrar u ocultar.',
+                style: TextStyle(
+                  color: Colors.blue,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ElevatedButton(
+              onPressed: cambiarVisibilidad,
+              child: Text(mostrarTexto ? 'Ocultar Texto' : 'Mostrar Texto'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+class Nombre extends StatefulWidget {
+  const Nombre({super.key});
+
+  @override
+  State<Nombre> createState() => NombreState();
+}
+
+class NombreState extends State<Nombre> {
+  final TextEditingController nombreController = TextEditingController();
+  String nombre = '';
+  String saludo = 'Escribe tu nombre';
+
+  void mostrarSaludo(){
+    setState(() {
+      nombre = nombreController.text;
+      if (nombre.isEmpty) {
+        saludo = 'Por favor, ingresa tu nombre';
+      } else if (nombre == "mamaguebo" || nombre == "mamagueva" || nombre == "mamaguevo" || nombre == "mamagüebo" || nombre == "mamagüeva" || nombre == "mamagüevo") {
+        saludo = '¡Hablalo, $nombre!';
+      } else {
+        saludo = '¡Hola, $nombre!';
+      }
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Saludo Personalizado'), backgroundColor: Colors.blue,),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              saludo,
+              style: TextStyle(
+                color: Colors.blue,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 20),
+            TextField(
+              controller: nombreController,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Ingresa tu nombre',
+              ),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: mostrarSaludo,
+              child: Text('Mostrar Saludo'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
